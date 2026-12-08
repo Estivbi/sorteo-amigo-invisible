@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import AvisoAfiliados from '../components/AvisoAfiliados.astro';
-import { enlaceAmazon, REL_AFILIADO } from '../lib/afiliados';
+import { enlaceAmazon, enlaceProducto, REL_AFILIADO } from '../lib/afiliados';
 import { Icon } from 'astro-icon/components';
 import { rangos } from '../data/ideas';
 
@@ -40,14 +40,15 @@ const listLd = {
           <h2 class="mb-4 text-2xl sm:text-3xl">{r.titulo}</h2>
           <ul class="grid gap-2 sm:grid-cols-2">
             {r.ideas.map((i) => {
-              const url = enlaceAmazon(i.q, tag);
+              const directo = enlaceProducto(i.enlace);
+              const url = directo ?? enlaceAmazon(i.q, tag);
               return (
                 <li class="flex items-center gap-3 rounded-box border border-base-300 bg-base-100 py-1 ps-4 pe-1">
                   <Icon name="lucide:gift" class="size-5 shrink-0 text-primary" aria-hidden="true" />
                   <span class="flex-1 py-2">{i.t}</span>
                   {url && (
-                    <a class="btn btn-ghost btn-sm min-h-11 text-primary" href={url} target="_blank" rel={REL_AFILIADO} aria-label={`Buscar ${i.t} en Amazon`}>
-                      <Icon name="lucide:search" aria-hidden="true" /> Buscar
+                    <a class="btn btn-ghost btn-sm min-h-11 text-primary" href={url} target="_blank" rel={REL_AFILIADO} aria-label={`${directo ? 'Ver' : 'Buscar'} ${i.t} en Amazon`}>
+                      <Icon name={directo ? 'lucide:external-link' : 'lucide:search'} aria-hidden="true" /> {directo ? 'Ver' : 'Buscar'}
                     </a>
                   )}
                 </li>

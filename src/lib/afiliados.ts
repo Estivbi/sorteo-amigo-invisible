@@ -27,3 +27,17 @@ export function enlaceAmazon(consulta: string, tag: string | undefined): string 
   if (!q || !/^[A-Za-z0-9_-]{3,40}$/.test(etiqueta)) return null;
   return `https://www.amazon.es/s?${new URLSearchParams({ k: q, tag: etiqueta })}`;
 }
+
+const DOMINIOS_PRODUCTO = new Set(['amzn.to', 'a.co', 'link.amazon', 'amazon.es', 'www.amazon.es']);
+
+/** Enlace directo a un producto de Amazon: solo https, sin credenciales y en un dominio de Amazon. Devuelve null si no vale. */
+export function enlaceProducto(url: string | undefined): string | null {
+  if (!url) return null;
+  try {
+    const u = new URL(url);
+    if (u.protocol !== 'https:' || u.username || u.password || !DOMINIOS_PRODUCTO.has(u.hostname)) return null;
+    return u.href;
+  } catch {
+    return null;
+  }
+}
