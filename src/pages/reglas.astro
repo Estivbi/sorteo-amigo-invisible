@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
+import { migasLd } from '../lib/seo';
 
 export const prerender = true;
 
@@ -17,6 +18,7 @@ const consejos = [
   { t: 'Fecha límite', d: 'Acuerda un día concreto para el intercambio y recuérdalo al grupo.' },
   { t: 'Lista de deseos', d: 'Cada persona puede añadir 2 o 3 ideas y cambiarlas cuando quiera desde su correo. Es la mejor manera de acertar.' },
 ];
+const migas = migasLd([{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Reglas', ruta: '/reglas' }], Astro.site!.toString());
 ---
 
 <Layout
@@ -24,6 +26,7 @@ const consejos = [
   description="Aprende cómo funciona el amigo invisible y descubre consejos para organizar un sorteo justo: presupuesto, excepciones, lista de deseos y fecha de intercambio."
   path="/reglas"
   ogImage="/og/reglas.png"
+  jsonLd={[migas]}
 >
   <Hero narrow>
     <h1 class="mb-4 text-4xl text-white sm:text-5xl">Reglas del amigo invisible</h1>

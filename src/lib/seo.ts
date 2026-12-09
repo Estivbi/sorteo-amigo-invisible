@@ -54,3 +54,29 @@ export function generarLlmsTxt(base: string, paginas: PaginaLlms[]): string {
     '',
   ].join('\n');
 }
+
+/** Migas de pan en JSON-LD (BreadcrumbList) con URLs absolutas. `sitio` es la base, p. ej. https://ejemplo.com/. */
+export function migasLd(migas: { nombre: string; ruta: string }[], sitio: string): Record<string, unknown> & { itemListElement: unknown[] } {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: migas.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.nombre, item: new URL(m.ruta, sitio).toString() })),
+  };
+}
+
+/**
+ * Última modificación real de cada página (AAAA-MM-DD) para el `lastmod` del sitemap.
+ * Se actualiza a mano cuando cambia el contenido de la página; las guías usan su fecha de publicación.
+ */
+const FECHAS_MODIFICACION: Record<string, string> = {
+  '/': '2026-11-13',
+  '/crear': '2026-11-20',
+  '/ideas-regalo': '2026-12-09',
+  '/reglas': '2026-11-16',
+  '/guias': '2026-11-16',
+  '/contacto': '2026-11-17',
+  '/privacidad': '2026-11-17',
+};
+const FECHA_POR_DEFECTO = '2026-11-13';
+
+export const ultimaModificacion = (ruta: string): string => FECHAS_MODIFICACION[ruta] ?? FECHA_POR_DEFECTO;

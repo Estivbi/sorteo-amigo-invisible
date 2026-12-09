@@ -5,6 +5,7 @@ import AvisoAfiliados from '../components/AvisoAfiliados.astro';
 import { enlaceAmazon, enlaceProducto, REL_AFILIADO } from '../lib/afiliados';
 import { Icon } from 'astro-icon/components';
 import { rangos } from '../data/ideas';
+import { migasLd } from '../lib/seo';
 
 export const prerender = true;
 const tag = import.meta.env.PUBLIC_AMAZON_TAG;
@@ -22,7 +23,7 @@ const listLd = {
   description="Más de 25 ideas de regalo para el amigo invisible organizadas por presupuesto: 5, 10, 20 y 30 euros. Acierta sin gastar de más."
   path="/ideas-regalo"
   ogImage="/og/ideas-regalo.png"
-  jsonLd={[listLd]}
+  jsonLd={[listLd, migasLd([{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Ideas de regalo', ruta: '/ideas-regalo' }], Astro.site!.toString())]}
 >
   <Hero narrow>
     <h1 class="mb-4 text-4xl text-white sm:text-5xl">Ideas de regalo para amigo invisible</h1>
