@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { enlaceAmazon, ideasDeLista } from '../src/lib/afiliados.ts';
+import { enlaceAmazon, enlaceProducto, ideasDeLista } from '../src/lib/afiliados.ts';
 
 test('el enlace de Amazon lleva la etiqueta y la búsqueda codificada', () => {
   const u = new URL(enlaceAmazon('libros de misterio', 'miweb-21')!);
@@ -30,4 +30,14 @@ test('separa ideas por comas, punto y coma y saltos de línea, sin repetir', () 
 
 test('las ideas de búsqueda ignoran los enlaces de la lista', () => {
   assert.deepEqual(ideasDeLista('libros, https://www.amazon.es/dp/B0123?a=1,2 café'), ['libros', 'café']);
+});
+
+test('el enlace directo a un producto solo acepta https y dominios de Amazon', () => {
+  assert.equal(enlaceProducto('https://link.amazon/B0ih3r2FU'), 'https://link.amazon/B0ih3r2FU');
+  assert.equal(enlaceProducto('https://amzn.to/abc123'), 'https://amzn.to/abc123');
+  assert.equal(enlaceProducto('http://amzn.to/abc123'), null);
+  assert.equal(enlaceProducto('https://amzn.to.malo.com/abc'), null);
+  assert.equal(enlaceProducto('javascript:alert(1)'), null);
+  assert.equal(enlaceProducto('https://user:clave@amzn.to/abc'), null);
+  assert.equal(enlaceProducto(undefined), null);
 });

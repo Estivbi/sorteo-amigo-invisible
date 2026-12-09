@@ -2,8 +2,8 @@ export interface RangoIdeas {
   id: string;
   precio: string;
   titulo: string;
-  /** t: texto que se muestra; q: término de búsqueda para el enlace de afiliado. */
-  ideas: { t: string; q: string }[];
+  /** t: texto que se muestra; q: término de búsqueda para el enlace de afiliado; enlace: producto concreto (opcional, ya con la etiqueta de afiliado). */
+  ideas: { t: string; q: string; enlace?: string }[];
 }
 
 export const rangos: RangoIdeas[] = [
@@ -17,7 +17,7 @@ export const rangos: RangoIdeas[] = [
     id: '10-euros',
     precio: 'Hasta 10 €',
     titulo: 'Ideas de regalo para amigo invisible de 10 euros',
-    ideas: [{ t: 'Set de té o café de especialidad', q: 'set té café especialidad' }, { t: 'Planta pequeña con maceta', q: 'planta pequeña maceta' }, { t: 'Altavoz o cargador portátil básico', q: 'altavoz bluetooth pequeño' }, { t: 'Juego de mesa de bolsillo', q: 'juego de mesa de bolsillo' }, { t: 'Cocina: set de especias o aceites', q: 'set especias cocina' }, { t: 'Mascarilla y cosmética de autocuidado', q: 'set cosmética autocuidado' }, { t: 'Taza térmica reutilizable', q: 'taza térmica reutilizable' }],
+    ideas: [{ t: 'Set de té o café de especialidad', q: 'set té café especialidad' }, { t: 'Planta pequeña con maceta', q: 'planta pequeña maceta' }, { t: 'Altavoz o cargador portátil básico', q: 'altavoz bluetooth pequeño' }, { t: 'Juego de mesa de bolsillo', q: 'juego de mesa de bolsillo' }, { t: 'Cocina: set de especias o aceites', q: 'set especias cocina' }, { t: 'Mascarilla y cosmética de autocuidado', q: 'set cosmética autocuidado' }, { t: 'Taza térmica reutilizable', q: 'taza térmica reutilizable' }, { t: 'Organizador de llaves compacto de metal', q: 'organizador de llaves compacto', enlace: 'https://www.amazon.es/dp/B0G6KV89ST?linkCode=ml1&tag=stibios21-21&linkId=77bd30687ca3fd38740366f0c54cada1' }],
   },
   {
     id: '20-euros',
