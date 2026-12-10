@@ -23,7 +23,7 @@ export const rangos: RangoIdeas[] = [
     id: '20-euros',
     precio: 'Hasta 20 €',
     titulo: 'Ideas de regalo para amigo invisible de 20 euros',
-    ideas: [{ t: 'Auriculares inalámbricos sencillos', q: 'auriculares inalámbricos' }, { t: 'Manta suave para el sofá', q: 'manta suave sofá' }, { t: 'Cena o aperitivo en una cesta gourmet', q: 'cesta gourmet' }, { t: 'Libro de tapa dura de su género favorito', q: 'libro tapa dura' }, { t: 'Juego de mesa familiar', q: 'juego de mesa familiar' }, { t: 'Neceser o bolsa de tela de calidad', q: 'neceser' }, { t: 'Termo de acero inoxidable', q: 'termo acero inoxidable' }],
+    ideas: [{ t: 'Auriculares inalámbricos sencillos', q: 'auriculares inalámbricos' }, { t: 'Manta suave para el sofá', q: 'manta suave sofá' }, { t: 'Cena o aperitivo en una cesta gourmet', q: 'cesta gourmet' }, { t: 'Libro de tapa dura de su género favorito', q: 'libro tapa dura' }, { t: 'Juego de mesa familiar', q: 'juego de mesa familiar' }, { t: 'Neceser o bolsa de tela de calidad', q: 'neceser' }, { t: 'Termo de acero inoxidable', q: 'termo acero inoxidable' }, { t: 'Batería externa de 10000 mAh con cable', q: 'batería externa 10000 mah con cable', enlace: 'https://www.amazon.es/dp/B0FHBM8K18?linkCode=ml1&tag=stibios21-21&linkId=699505118437f6da33e08da438311530' }],
   },
   {
     id: '30-euros',
