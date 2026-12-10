@@ -20,7 +20,7 @@ test('el correo enlaza al dominio público cuando no hay SITE_URL', () => {
   try {
     const ana: Participante = { id: '0', name: 'Ana', email: 'ana@ejemplo.com' };
     const beto: Participante = { id: '1', name: 'Beto', email: 'beto@ejemplo.com' };
-    const juego: DatosSorteo = { gameName: 'Casa', participants: [ana, beto], exceptions: [] };
+    const juego: DatosSorteo = { gameName: 'Casa', budget: null, eventDate: null, participants: [ana, beto], exceptions: [] };
     const correo = construirCorreo({ giver: ana, receiver: beto }, juego);
     assert.ok(correo.text.includes('https://amigoinvisible.stibios.com'));
     assert.ok(!correo.html.includes('vercel.app'));

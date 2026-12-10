@@ -1,4 +1,5 @@
 import { resumirParaCorreo } from './lista-deseos.ts';
+import { URL_SITIO_POR_DEFECTO } from './sitio.ts';
 import type { Asignacion, DatosSorteo } from './sorteo';
 
 const env = (k: string): string => ((import.meta.env as Record<string, string | undefined> | undefined)?.[k] ?? process.env[k] ?? '').toString();
@@ -46,7 +47,7 @@ export function construirCorreo({ giver, receiver }: Asignacion, juego: DatosSor
   const lineasHtml: string[] = [];
   const add = (txt: string, html = escaparHtml(txt)) => (lineas.push(txt), lineasHtml.push(`<li style="margin:6px 0">${html}</li>`));
 
-  const urlSitio = (urlWeb || env('SITE_URL') || 'https://sorteo-amigo-invisible.vercel.app').replace(/\/+$/, '');
+  const urlSitio = (urlWeb || env('SITE_URL') || URL_SITIO_POR_DEFECTO).replace(/\/+$/, '');
 
   if (juego.budget) add(`Presupuesto: ${eur(juego.budget)}`);
   if (juego.eventDate) add(`Fecha del intercambio: ${fechaLarga(juego.eventDate)}`);

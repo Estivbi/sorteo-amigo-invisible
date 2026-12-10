@@ -4,6 +4,7 @@ import Hero from '../../components/Hero.astro';
 import Faq from '../../components/Faq.astro';
 import { Icon } from 'astro-icon/components';
 import { guias, getGuia } from '../../data/guias';
+import { ORGANIZACION_STIBIOS } from '../../lib/sitio';
 
 export const prerender = true;
 
@@ -26,7 +27,7 @@ const articuloLd = {
   mainEntityOfPage: url,
   image: new URL(`/og/guia-${guia.slug}.png`, Astro.site).toString(),
   author: { '@type': 'Organization', name: 'Amigo Invisible', url: new URL('/', Astro.site).toString() },
-  publisher: { '@type': 'Organization', name: 'Amigo Invisible', url: new URL('/', Astro.site).toString() },
+  publisher: ORGANIZACION_STIBIOS,
 };
 const faqLd = {
   '@context': 'https://schema.org',
