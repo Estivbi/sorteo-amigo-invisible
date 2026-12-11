@@ -84,8 +84,8 @@ test('sin enlace privado, el correo no promete enlaces que no puede dar', () => 
 test('el correo incluye el pie para organizar otro amigo invisible gratis con enlace a la web', () => {
   const c = construirCorreo({ giver: ana, receiver: beto }, juego, undefined, 'https://sorteo-ejemplo.com');
   assert.ok(c.text.includes('¿Organizas otro amigo invisible?'));
-  assert.ok(c.text.includes('https://sorteo-ejemplo.com'));
+  assert.ok(c.text.includes('https://sorteo-ejemplo.com/crear?utm_source=correo&utm_medium=email&utm_campaign=pie-correo'));
   assert.ok(c.html.includes('¿Organizas otro amigo invisible?'));
-  assert.ok(c.html.includes('href="https://sorteo-ejemplo.com"'));
-  assert.ok(c.html.includes('sorteo-ejemplo.com'));
+  assert.ok(c.html.includes('href="https://sorteo-ejemplo.com/crear?utm_source=correo&amp;utm_medium=email&amp;utm_campaign=pie-correo"'));
+  assert.ok(c.html.includes('Crea el tuyo gratis en sorteo-ejemplo.com'));
 });
