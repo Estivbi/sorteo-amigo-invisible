@@ -75,3 +75,8 @@ export function resumirParaCorreo(texto: string): string {
     return (r.ok ? `[enlace de ${r.dominio}]` : '[enlace]') + resto;
   });
 }
+
+/** Quién ve cada lista: la de tu amigo la ves solo tú, y la tuya solo la ve quien te regala. */
+export const AVISO_LISTA_AMIGO = 'Solo tú ves esta lista, porque te toca regalar a esta persona.';
+export const AVISO_LISTA_PROPIA = 'Solo la verá la persona que te regala a ti, nadie más.';
+export const AVISO_LISTA_PARTICIPANTES = 'Cada lista solo la verá la persona que te regala a ti, y tú verás la de a quien regalas.';

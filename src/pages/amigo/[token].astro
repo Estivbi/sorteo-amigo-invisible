@@ -4,7 +4,7 @@ import { Icon } from 'astro-icon/components';
 import { leerRegistro } from '../../lib/almacen';
 import AvisoAfiliados from '../../components/AvisoAfiliados.astro';
 import { enlaceAmazon, ideasDeLista, REL_AFILIADO } from '../../lib/afiliados';
-import { analizarLista, MAX_ENLACES, MAX_LISTA } from '../../lib/lista-deseos';
+import { analizarLista, AVISO_LISTA_AMIGO, AVISO_LISTA_PROPIA, MAX_ENLACES, MAX_LISTA } from '../../lib/lista-deseos';
 
 export const prerender = false;
 
@@ -52,6 +52,7 @@ const fecha = (d: string) => new Intl.DateTimeFormat('es-ES', { dateStyle: 'full
                 ? listaAmigo.trozos.map((t) => (t.tipo === 'texto' ? t.texto : <a class="link link-primary" href={t.url} target="_blank" rel="nofollow ugc noopener noreferrer" title={t.url}><span class="whitespace-nowrap">{t.dominio}<Icon name="lucide:external-link" class="ms-1 inline-block" aria-hidden="true" /></span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>))
                 : amigo.w)}
             </p>
+            <p class="text-sm text-tinta-suave">{AVISO_LISTA_AMIGO}</p>
             {yo.b && <p><strong>Presupuesto:</strong> {eur(yo.b)}</p>}
             {yo.d && <p><strong>Intercambio:</strong> {fecha(yo.d)}</p>}
             {busquedas.length > 0 && (
@@ -69,7 +70,7 @@ const fecha = (d: string) => new Intl.DateTimeFormat('es-ES', { dateStyle: 'full
 
           <div class="card border border-base-300 bg-base-100"><div class="card-body">
             <h2 class="card-title text-2xl">Tu lista de deseos</h2>
-            <p class="text-tinta-suave">Escribe ideas para que tu amigo invisible acierte. Puedes cambiarla cuando quieras y la verá siempre actualizada.</p>
+            <p class="text-tinta-suave">Escribe ideas para que tu amigo invisible acierte. {AVISO_LISTA_PROPIA} Puedes cambiarla cuando quieras y la verá siempre actualizada.</p>
             <form id="lista-form" novalidate class="space-y-4">
               <div class="flex flex-col gap-1">
                 <label class="font-bold" for="wishlist">Mis ideas de regalo</label>
