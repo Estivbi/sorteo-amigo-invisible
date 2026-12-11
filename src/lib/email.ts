@@ -47,6 +47,8 @@ export function construirCorreo({ giver, receiver }: Asignacion, juego: DatosSor
   const add = (txt: string, html = escaparHtml(txt)) => (lineas.push(txt), lineasHtml.push(`<li style="margin:6px 0">${html}</li>`));
 
   const urlSitio = (urlWeb || env('SITE_URL') || 'https://sorteo-amigo-invisible.vercel.app').replace(/\/+$/, '');
+  // El enlace del pie lleva UTM para medir en Analytics cuántos sorteos nuevos salen de los correos.
+  const urlCrear = `${urlSitio}/crear?utm_source=correo&utm_medium=email&utm_campaign=pie-correo`;
 
   if (juego.budget) add(`Presupuesto: ${eur(juego.budget)}`);
   if (juego.eventDate) add(`Fecha del intercambio: ${fechaLarga(juego.eventDate)}`);
@@ -71,7 +73,7 @@ export function construirCorreo({ giver, receiver }: Asignacion, juego: DatosSor
     '',
     'Recuerda: es un secreto. ¡Feliz Navidad!',
     '',
-    `¿Organizas otro amigo invisible? Crea el tuyo gratis: ${urlSitio}`,
+    `¿Organizas otro amigo invisible? Crea el tuyo gratis: ${urlCrear}`,
     '',
     AVISO_NO_ESPERADO,
     AVISO_NO_RESPONDER,
@@ -94,7 +96,7 @@ export function construirCorreo({ giver, receiver }: Asignacion, juego: DatosSor
     <p style="color:#5f4a41;font-size:14px">Recuerda: es un secreto hasta el día del intercambio. ¡Feliz Navidad!</p>
     <div style="margin:20px 0;padding:14px;background:#fff8ef;border:1px dashed #ecd9c5;border-radius:12px;text-align:center">
       <p style="margin:0;font-size:14px;color:#2b1a14">¿Organizas otro amigo invisible?</p>
-      <p style="margin:6px 0 0;font-size:14px"><a href="${escaparHtml(urlSitio)}" style="color:#b3262e;font-weight:bold;text-decoration:underline">Crea el tuyo gratis en ${escaparHtml(urlSitio.replace(/^https?:\/\//, ''))}</a></p>
+      <p style="margin:6px 0 0;font-size:14px"><a href="${escaparHtml(urlCrear)}" style="color:#b3262e;font-weight:bold;text-decoration:underline">Crea el tuyo gratis en ${escaparHtml(urlSitio.replace(/^https?:\/\//, ''))}</a></p>
     </div>
     <p style="color:#5f4a41;font-size:12px;border-top:1px solid #ecd9c5;padding-top:12px;margin-bottom:0">${escaparHtml(AVISO_NO_ESPERADO)} ${escaparHtml(AVISO_NO_RESPONDER)}</p>
   </div>
