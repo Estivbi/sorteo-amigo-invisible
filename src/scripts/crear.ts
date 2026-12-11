@@ -1,4 +1,5 @@
 import { analizarLista, MAX_LISTA } from '../lib/lista-deseos';
+import { enlaceWhatsApp, textoCompartir } from '../lib/compartir';
 import { expandirExcepciones, leyendaExcepcion, siguienteModo, type FilaExcepcion, type Modo } from '../lib/excepciones';
 
 interface Participante { id: string; name: string; email: string; wishlist: string }
@@ -264,8 +265,13 @@ export function iniciarFormulario() {
       const nombre = (form.elements.namedItem('gameName') as HTMLInputElement).value.trim();
       const ok = document.getElementById('success')!;
       if (data.simulado) document.getElementById('success-msg')!.textContent = 'Modo de pruebas: el sorteo se ha calculado pero no se ha enviado ningún correo.';
-      const texto = `🎁 ¡Ya está hecho el sorteo del amigo invisible "${nombre}"! Mirad vuestro correo (y la carpeta de spam si no lo veis) para descubrir a quién os ha tocado.\n\n¿Quieres organizar otro? Puedes crearlo gratis aquí: ${location.origin}`;
-      (document.getElementById('share-wa') as HTMLAnchorElement).href = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+      const texto = textoCompartir(nombre, location.origin);
+      (document.getElementById('share-wa') as HTMLAnchorElement).href = enlaceWhatsApp(texto);
+      const compartir = document.getElementById('share-native') as HTMLButtonElement;
+      if (typeof navigator.share === 'function') {
+        compartir.hidden = false;
+        compartir.onclick = () => { navigator.share({ title: 'Amigo invisible', text: texto }).catch(() => {}); };
+      }
       form.hidden = true;
       ok.hidden = false;
       ok.focus();
