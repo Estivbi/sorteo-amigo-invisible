@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { Icon } from 'astro-icon/components';
 import { urlDonacion } from '../lib/donacion';
+import { AVISO_LISTA_PARTICIPANTES } from '../lib/lista-deseos';
 
 export const prerender = true;
 const donateUrl = urlDonacion(import.meta.env.PUBLIC_DONATE_URL);
@@ -45,7 +46,7 @@ const donateUrl = urlDonacion(import.meta.env.PUBLIC_DONATE_URL);
 
             <fieldset>
               <legend class="mb-1 font-display text-2xl font-bold">2. Participantes</legend>
-              <p class="mb-4 text-tinta-suave">Mínimo 3 y máximo 40. Cada uno puede indicar ideas de regalo ahora, y podrá cambiarlas después desde su correo.</p>
+              <p class="mb-4 text-tinta-suave">Mínimo 3 y máximo 40. Cada uno puede indicar ideas de regalo ahora, y podrá cambiarlas después desde su correo. {AVISO_LISTA_PARTICIPANTES}</p>
               <div id="participants-list"></div>
               <button type="button" id="add-participant" class="btn btn-outline btn-primary w-full sm:w-auto"><Icon name="lucide:plus" aria-hidden="true" /> Añadir participante</button>
             </fieldset>
@@ -82,6 +83,10 @@ const donateUrl = urlDonacion(import.meta.env.PUBLIC_DONATE_URL);
                 <Icon name="lucide:message-circle" class="size-5" aria-hidden="true" />
                 <span>Avisar al grupo por WhatsApp</span>
               </a>
+              <button type="button" id="share-native" class="btn btn-outline btn-primary inline-flex items-center justify-center gap-2" hidden>
+                <Icon name="lucide:share-2" class="size-5" aria-hidden="true" />
+                <span>Compartir</span>
+              </button>
               <a class="btn btn-outline btn-primary inline-flex items-center justify-center gap-2" href="/crear">
                 <Icon name="lucide:plus" class="size-5" aria-hidden="true" />
                 <span>Hacer otro sorteo</span>
