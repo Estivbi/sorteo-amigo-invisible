@@ -1,4 +1,5 @@
 import { resumirParaCorreo } from './lista-deseos.ts';
+import { URL_SITIO_POR_DEFECTO } from './sitio.ts';
 import type { Asignacion, DatosSorteo } from './sorteo';
 
 const env = (k: string): string => ((import.meta.env as Record<string, string | undefined> | undefined)?.[k] ?? process.env[k] ?? '').toString();
@@ -46,7 +47,7 @@ export function construirCorreo({ giver, receiver }: Asignacion, juego: DatosSor
   const lineasHtml: string[] = [];
   const add = (txt: string, html = escaparHtml(txt)) => (lineas.push(txt), lineasHtml.push(`<li style="margin:6px 0">${html}</li>`));
 
-  const urlSitio = (urlWeb || env('SITE_URL') || 'https://sorteo-amigo-invisible.vercel.app').replace(/\/+$/, '');
+  const urlSitio = (urlWeb || env('SITE_URL') || URL_SITIO_POR_DEFECTO).replace(/\/+$/, '');
   // El enlace del pie lleva UTM para medir en Analytics cuántos sorteos nuevos salen de los correos.
   const urlCrear = `${urlSitio}/crear?utm_source=correo&utm_medium=email&utm_campaign=pie-correo`;
 
